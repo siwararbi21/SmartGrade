@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGrade | AI Student Prediction</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">SG</div>
+            <div>
+                <h2>SmartGrade</h2>
+                <span>AI Education Platform</span>
+            </div>
+        </div>
+
+        <div class="menu-title">MENU PRINCIPAL</div>
+
+        <a href="#dashboard" class="menu-item active">
+            <span>▦</span> Dashboard
+        </a>
+
+        <a href="#prediction" class="menu-item">
+            <span>✦</span> Prédiction
+        </a>
+
+        <a href="#analytics" class="menu-item">
+            <span>▥</span> Analytics
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="ai-card">
+                <div class="ai-symbol">✧</div>
+                <h3>Powered by AI</h3>
+                <p>Machine Learning pour l'estimation des performances scolaires.</p>
+            </div>
+            <p class="sidebar-footer">SmartGrade © 2026</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Dashboard</p>
+                <h1>Student Performance</h1>
+                <p class="subtitle">Analyse et prédiction intelligente des résultats scolaires.</p>
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                AI Prediction System
+            </div>
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome-card">
+            <div>
+                <span class="welcome-label">SMART EDUCATION</span>
+                <h2>Predict. Analyze. Improve.</h2>
+                <p>Découvrez le potentiel académique d'un étudiant grâce au Machine Learning.</p>
+                <a href="#prediction" class="welcome-button">Commencer une prédiction →</a>
+            </div>
+            <div class="welcome-art">✦</div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">▣</div>
+                <p>Modèle utilisé</p>
+                <h3>Random Forest</h3>
+                <span class="stat-description">Machine Learning</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">◎</div>
+                <p>R² du modèle</p>
+                <h3>0.854</h3>
+                <span class="stat-description">Résultat de l'évaluation précédente</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">↗</div>
+                <p>MAE</p>
+                <h3>1.046</h3>
+                <span class="stat-description">Erreur absolue moyenne</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">◷</div>
+                <p>RMSE</p>
+                <h3>1.732</h3>
+                <span class="stat-description">Erreur quadratique moyenne</span>
+            </div>
+
+        </section>
+
+        <!-- PREDICTION -->
+        <section class="content-grid" id="prediction">
+
+            <div class="panel form-panel">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">MACHINE LEARNING</span>
+                        <h2>Nouvelle prédiction</h2>
+                        <p>Entrez les informations de l'étudiant.</p>
+                    </div>
+                    <div class="heading-icon">✦</div>
+                </div>
+
+                <form id="predictionForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="age">Âge</label>
+                            <input type="number" id="age" min="15" max="25"
+                                   placeholder="Ex: 17" required>
+                            <small>Entre 15 et 25 ans</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studytime">Temps d'étude</label>
+                            <select id="studytime" required>
+                                <option value="">Choisir</option>
+                                <option value="1">1 - Moins de 2 heures</option>
+                                <option value="2">2 - 2 à 5 heures</option>
+                                <option value="3">3 - 5 à 10 heures</option>
+                                <option value="4">4 - Plus de 10 heures</option>
+                            </select>
+                            <small>Valeur entre 1 et 4</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="failures">Échecs scolaires</label>
+                            <input type="number" id="failures" min="0" max="4"
+                                   placeholder="Ex: 0" required>
+                            <small>Entre 0 et 4</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="absences">Absences</label>
+                            <input type="number" id="absences" min="0" max="100"
+                                   placeholder="Ex: 4" required>
+                            <small>Entre 0 et 100</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="G1">Note G1 / 20</label>
+                            <input type="number" id="G1" min="0" max="20"
+                                   step="0.01" placeholder="Ex: 10" required>
+                            <small>Première période</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="G2">Note G2 / 20</label>
+                            <input type="number" id="G2" min="0" max="20"
+                                   step="0.01" placeholder="Ex: 10" required>
+                            <small>Deuxième période</small>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="reset-button" id="resetButton">
+                            Réinitialiser
+                        </button>
+
+                        <button type="submit" class="predict-button" id="predictButton">
+                            <span id="buttonText">✦ Prédire la note</span>
+                        </button>
+                    </div>
+
+                    <div id="errorMessage" class="message error-message" role="alert"></div>
+
+                </form>
+            </div>
+
+            <!-- RESULT -->
+            <div class="panel result-panel">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">RÉSULTAT INTELLIGENT</span>
+                        <h2>Résultat de prédiction</h2>
+                        <p>Estimation de la note finale G3.</p>
+                    </div>
+                </div>
+
+                <div class="result-circle" id="resultCircle">
+                    <div class="result-inner">
+                        <span id="resultValue">--</span>
+                        <small>/ 20</small>
+                    </div>
+                </div>
+
+                <div class="result-status" id="resultStatus">
+                    En attente des données
+                </div>
+
+                <p class="result-description" id="resultDescription">
+                    Remplissez le formulaire pour obtenir une estimation de la note finale.
+                </p>
+
+                <div class="result-divider"></div>
+
+                <div class="result-info">
+                    <span>Modèle</span>
+                    <strong>Random Forest</strong>
+                </div>
+
+                <div class="result-info">
+                    <span>Variable prédite</span>
+                    <strong>G3 / 20</strong>
+                </div>
+
+                <div class="result-info">
+                    <span>Type</span>
+                    <strong>Estimation pédagogique</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CHART -->
+        <section class="panel chart-panel" id="analytics">
+            <div class="section-heading chart-heading">
+                <div>
+                    <span class="eyebrow">DATA ANALYTICS</span>
+                    <h2>Évolution des notes</h2>
+                    <p>Comparaison des notes G1, G2 et G3 prédite.</p>
+                </div>
+
+                <span class="chart-label">Performance / 20</span>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="predictionChart"></canvas>
+            </div>
+
+            <div class="chart-legend">
+                <span><i class="legend-dot dot-blue"></i> G1 - Première période</span>
+                <span><i class="legend-dot dot-purple"></i> G2 - Deuxième période</span>
+                <span><i class="legend-dot dot-green"></i> G3 - Note prédite</span>
+            </div>
+        </section>
+
+        <footer class="main-footer">
+            <p>SmartGrade — Application intelligente de prédiction des notes scolaires.</p>
+            <p>Projet académique | Machine Learning & Web Development</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
